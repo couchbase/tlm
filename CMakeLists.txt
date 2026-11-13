@@ -87,7 +87,7 @@ OPTION(COUCHBASE_BUILD_BACKUP
 # cbdeps packages not to download; the matching FindCouchbase modules are no-ops
 IF (COUCHBASE_KV_COMMIT_VALIDATION)
   LIST (APPEND CB_SKIP_DEPS
-        erlang faiss fast_float grpc maven pcre prometheus protoc-gen-go)
+        erlang faiss grpc maven pcre prometheus protoc-gen-go)
 ENDIF ()
 
 # This option should be be enabled in the early phases of development
