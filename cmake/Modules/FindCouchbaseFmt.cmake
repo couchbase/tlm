@@ -17,13 +17,16 @@
 set(fmt_ROOT ${CMAKE_BINARY_DIR}/tlm/deps/fmt.exploded)
 
 find_package(fmt REQUIRED)
-if(fmt_FOUND)
-    message(STATUS "Found fmt at: ${fmt_DIR}")
-    # Need to treat this target as a non-system target. Otherwise, on
-    # macOS, the include directory will be passed to the compiler with
-    # -isystem instead of -I, which causes it to be searched after
-    # /usr/local/include. `brew install ccache` causes `fmt` to be
-    # installed into /usr/local, so those include files will break the
-    # Server build.
+message(STATUS "Found fmt at: ${fmt_DIR}")
+# On macOS, Homebrew may install `fmt` into /usr/local (e.g. as a
+# dependency of `brew install ccache`). If the cbdeps include directory
+# is passed with -isystem, those /usr/local headers may be picked up
+# instead and break the Server build, so treat the target as a
+# non-system target there (passed with -I).
+#
+# Only do this on macOS: on other platforms (Windows in particular) we
+# want fmt to be a system/external include so that warnings from its
+# headers are suppressed.
+if(APPLE)
     set_target_properties(fmt::fmt PROPERTIES SYSTEM FALSE)
 endif()
