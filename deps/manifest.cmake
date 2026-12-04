@@ -27,7 +27,7 @@ ENDIF ()
 
 DECLARE_DEP (cbpy V2 VERSION 3.14.10 BUILD 1 PLATFORMS linux macosx windows DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/python/interp")
 DECLARE_DEP (curl V2 VERSION 8.21.0 BUILD 3 PLATFORMS linux macosx windows)
-DECLARE_DEP (erlang V2 VERSION 28.5.0.8 BUILD 1 PLATFORMS linux macosx windows)
+DECLARE_DEP (erlang V2 VERSION 28.5.0.9 BUILD 1 PLATFORMS linux macosx windows)
 # CUDA GPU support is only available on Linux
 IF(ENABLE_CUDA_GPU AND NOT WIN32 AND NOT APPLE)
   SET(FAISS_BUILD "30_avx2-gpu")
