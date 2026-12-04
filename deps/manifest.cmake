@@ -25,7 +25,7 @@ IF (NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "s390x")
   DECLARE_DEP (breakpad V2 VERSION 2022.07.12 BUILD 1 PLATFORMS linux windows)
 ENDIF ()
 
-DECLARE_DEP (cbpy V2 VERSION 3.14.10 BUILD 1 PLATFORMS linux macosx windows DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/python/interp")
+DECLARE_DEP (cbpy V2 VERSION 3.14.10 BUILD 2 PLATFORMS linux macosx windows DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/python/interp")
 DECLARE_DEP (curl V2 VERSION 8.21.0 BUILD 3 PLATFORMS linux macosx windows)
 DECLARE_DEP (erlang V2 VERSION 28.5.0.9 BUILD 1 PLATFORMS linux macosx windows)
 # CUDA GPU support is only available on Linux
