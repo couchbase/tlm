@@ -30,9 +30,9 @@ ubsan_cmake_option=
 fuzz_cmake_option=
 threads_ninja_option=
 loadavg_ninja_option=
-
+verbose=
 DO_BUILD=true
-while getopts "s:b:i:j:l:hXTAUFRn" OPTION; do
+while getopts "s:b:i:j:l:hXTAUFRnv" OPTION; do
   case $OPTION in
   s)
     source_root=${OPTARG}
@@ -84,6 +84,9 @@ while getopts "s:b:i:j:l:hXTAUFRn" OPTION; do
   n)
     DO_BUILD=false
     ;;
+  v)
+    verbose="-v"
+    ;;
   h)
     cat <<EOF
 Usage:
@@ -98,6 +101,7 @@ Usage:
    -F              Enable fuzzing
    -R              Set build type to RelWithDebInfo
    -n              No build - run CMake only
+   -v              Verbose build (pass -v to ninja)
 
 EOF
       exit 0
@@ -178,5 +182,10 @@ fi
 
 if ${DO_BUILD}
 then
-  ninja ${threads_ninja_option} ${loadavg_ninja_option} install "$@" || errexit "Build failed"
+  if [ -z "${verbose}" ]
+  then
+    export MAVEN_OPTS=-Dorg.slf4j.simpleLogger.defaultLogLevel=warn
+    export QUIET=1
+  fi
+  ninja ${verbose} ${threads_ninja_option} ${loadavg_ninja_option} install "$@" || errexit "Build failed"
 fi
